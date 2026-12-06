@@ -15,6 +15,11 @@ agent_radius = 0.4
 [node name="TestLevel" type="Node3D" unique_id=1337822409]
 script = ExtResource("1_noarx")
 
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1875581859]
+transform = Transform3D(-0.8660254, -0.25226384, 0.43169785, 0, 0.8633956, 0.5045276, -0.50000006, 0.43693373, -0.7477225, 0, 0, 0)
+light_energy = 3.1
+shadow_enabled = true
+
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=787545159]
 navigation_mesh = SubResource("NavigationMesh_7cctl")
 
