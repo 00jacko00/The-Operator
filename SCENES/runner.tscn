@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://ipj1xe8824f2"]
+
+[ext_resource type="Script" uid="uid://c8ef4xped2l3t" path="res://SCENES/runner.gd" id="1_ef770"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1ogbp"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_7cctl"]
+
+[node name="Runner" type="CharacterBody3D" unique_id=1825658479]
+script = ExtResource("1_ef770")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=404368762]
+shape = SubResource("CapsuleShape3D_1ogbp")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=829308103]
+mesh = SubResource("CapsuleMesh_7cctl")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1573460669]
+target_desired_distance = 0.5
+
+[node name="DetectionArea" type="Area3D" parent="." unique_id=726802701]
+
+[node name="HealthTimer" type="Timer" parent="." unique_id=546888794]

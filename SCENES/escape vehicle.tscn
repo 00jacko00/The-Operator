@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://dl1c7tqoq70l6"]
+
+[node name="Node3D" type="Node3D" unique_id=361425249 groups=["escape_vehicle"]]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1269049123]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2040405, 0.30181885, 0)
+size = Vector3(3.408081, 1.6036377, 1)

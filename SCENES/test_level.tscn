@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://cab8ntswqwkgm"]
+
+[ext_resource type="Script" uid="uid://qp15cq7l0xl3" path="res://test_level.gd" id="1_nt4rt"]
+[ext_resource type="PackedScene" uid="uid://dl1c7tqoq70l6" path="res://SCENES/escape vehicle.tscn" id="2_pxpfy"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_nt4rt"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_pxpfy"]
+sky_material = SubResource("ProceduralSkyMaterial_nt4rt")
+
+[sub_resource type="Environment" id="Environment_4owar"]
+background_mode = 2
+sky = SubResource("Sky_pxpfy")
+glow_enabled = true
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_7cctl"]
+agent_radius = 0.4
+
+[node name="TestLevel" type="Node3D" unique_id=1337822409]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2955651, 0)
+script = ExtResource("1_nt4rt")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=339320260]
+environment = SubResource("Environment_4owar")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=612961686]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1101250427]
+transform = Transform3D(0.013719323, 0.47814223, -0.87817526, 0, 0.87825793, 0.47818723, 0.9999059, -0.0065604053, 0.012049104, 0, 46.30251, -23.863335)
+current = true
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=787545159]
+navigation_mesh = SubResource("NavigationMesh_7cctl")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=6317436]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.35498, -0.49950004, -16.266418)
+use_collision = true
+size = Vector3(53.70996, 0.5, 115.05603)
+
+[node name="EscapeVehicle" parent="." unique_id=361425249 instance=ExtResource("2_pxpfy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47.93831, 0, 10.269197)
+
+[node name="RunnerSpawn" type="Marker3D" parent="." unique_id=1094617999]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 7.2261496)

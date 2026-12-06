@@ -1,5 +1,46 @@
 [gd_scene format=3 uid="uid://nhstu0jevtf1"]
 
-[node name="Node3D" type="Node3D" unique_id=1337822409]
+[ext_resource type="Script" uid="uid://qp15cq7l0xl3" path="res://test_level.gd" id="1_noarx"]
+[ext_resource type="PackedScene" uid="uid://dl1c7tqoq70l6" path="res://SCENES/escape vehicle.tscn" id="2_a0tk4"]
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_7cctl"]
+vertices = PackedVector3Array(0, 0.25049996, 0, 0, 0.25049996, 14.25, 52.75, 0.25049996, 14.25, 52.75, 0.25049996, 0)
+polygons = [PackedInt32Array(3, 2, 0), PackedInt32Array(0, 2, 1)]
+agent_radius = 0.4
+
+[sub_resource type="Environment" id="Environment_7cctl"]
+
+[node name="TestLevel" type="Node3D" unique_id=1337822409]
+script = ExtResource("1_noarx")
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=787545159]
+navigation_mesh = SubResource("NavigationMesh_7cctl")
 
 [node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=6317436]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.35498, -0.4995, 7.0786133)
+use_collision = true
+size = Vector3(53.70996, 0.5, 15.157227)
+
+[node name="HideSpot1" type="Marker3D" parent="." unique_id=126733775 groups=["hiding_spots"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.027832, 2.8162417, 3.2341347)
+
+[node name="HideSpot2" type="Marker3D" parent="." unique_id=19485492 groups=["hiding_spots"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.804623, 2.8162417, 9.707159)
+
+[node name="HideSpot3" type="Marker3D" parent="." unique_id=51321905 groups=["hiding_spots"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.910213, 2.8162417, 9.707159)
+
+[node name="HideSpot4" type="Marker3D" parent="." unique_id=795681725 groups=["hiding_spots"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.686604, 2.8162417, 2.529543)
+
+[node name="Node3D" parent="." unique_id=361425249 instance=ExtResource("2_a0tk4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47.93831, 0, 10.269197)
+
+[node name="RunnerSpawn" type="Marker3D" parent="." unique_id=1094617999]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 7.2261496)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=482504825]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -13.100885, 8.313328, 8.356449)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1924119145]
+environment = SubResource("Environment_7cctl")
