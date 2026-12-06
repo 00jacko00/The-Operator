@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://cfrqkqof5wsje"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_0xm4b"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ohs4u"]
+albedo_color = Color(0.99607843, 0.32156864, 0.3137255, 1)
+
+[node name="Test Block For Cameras" type="Node3D" unique_id=180078692]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1251442675]
+mesh = SubResource("CylinderMesh_0xm4b")
+surface_material_override/0 = SubResource("StandardMaterial3D_ohs4u")

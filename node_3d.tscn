@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://qp15cq7l0xl3" path="res://test_level.gd" id="1_noarx"]
 [ext_resource type="PackedScene" uid="uid://dl1c7tqoq70l6" path="res://SCENES/escape vehicle.tscn" id="2_a0tk4"]
+[ext_resource type="PackedScene" uid="uid://cfrqkqof5wsje" path="res://test_block_for_cameras.tscn" id="3_r3fl7"]
+[ext_resource type="Script" uid="uid://dqwlaub6at07b" path="res://CameraChanges.gd" id="4_jka67"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_7cctl"]
 vertices = PackedVector3Array(0, 0.25049996, 0, 0, 0.25049996, 14.25, 52.75, 0.25049996, 14.25, 52.75, 0.25049996, 0)
@@ -39,8 +41,20 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47.93831, 0, 10.269197)
 [node name="RunnerSpawn" type="Marker3D" parent="." unique_id=1094617999]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 7.2261496)
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=482504825]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -13.100885, 8.313328, 8.356449)
-
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1924119145]
 environment = SubResource("Environment_7cctl")
+
+[node name="Test Block For Cameras" parent="." unique_id=180078692 instance=ExtResource("3_r3fl7")]
+transform = Transform3D(6.6000004, 0, 0, 0, 1.9000001, 0, 0, 0, 5.1, 36, 2, 7)
+script = ExtResource("4_jka67")
+
+[node name="Camera3D" type="Camera3D" parent="Test Block For Cameras" unique_id=1945656314]
+transform = Transform3D(-0.0064042076, 0.09912444, -0.11441227, 0.0007112519, 0.39780697, 0.34461194, 0.19590303, 0.0052264524, -0.006437547, -5.454545, 5.7020416, 0.0949415)
+
+[node name="Camera3D2" type="Camera3D" parent="Test Block For Cameras" unique_id=689573214]
+transform = Transform3D(0.15151514, 0, 0, 0, 0.36997423, 0.37433586, 0, -0.13945848, 0.13783355, -1.4864151, 10.995713, 2.4312727)
+
+[node name="Camera3D3" type="Camera3D" parent="Test Block For Cameras" unique_id=374312453]
+transform = Transform3D(0.14641185, 0.040781226, -0.012901292, -0.016352965, 0.53054667, 0.07831425, 0.022345489, -0.033284552, 0.19193637, 0, 2.87109, 2.0079436)
+
+[node name="TransitionCamera" type="Camera3D" parent="Test Block For Cameras" unique_id=1885611575]
