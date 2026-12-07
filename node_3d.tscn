@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://cfrqkqof5wsje" path="res://test_block_for_cameras.tscn" id="3_r3fl7"]
 [ext_resource type="Script" uid="uid://bbvxrkg7o8d1w" path="res://camera_3d_4.gd" id="4_i5arm"]
 [ext_resource type="Script" uid="uid://dqwlaub6at07b" path="res://CameraChanges.gd" id="4_jka67"]
+[ext_resource type="Script" uid="uid://bnlefhhh8yjtv" path="res://camera_3d.gd" id="4_wc5p8"]
 [ext_resource type="PackedScene" uid="uid://ipj1xe8824f2" path="res://SCENES/runner.tscn" id="5_jka67"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_7cctl"]
@@ -51,7 +52,8 @@ transform = Transform3D(6.6000004, 0, 0, 0, 1.9000001, 0, 0, 0, 5.1, 36, 2, 6.20
 script = ExtResource("4_jka67")
 
 [node name="Camera3D" type="Camera3D" parent="Test Block For Cameras" unique_id=1945656314]
-transform = Transform3D(-0.006404218, 0.099240005, -0.35216656, 0.0007112519, 0.3978084, 0.08790742, 0.19590302, 0.0017999344, -0.011831752, -5.454545, 5.7020416, 0.0949415)
+transform = Transform3D(-5.338935e-09, 0.26795024, 0.023512522, -4.1469295e-09, 0.34644455, 0.32801086, 0.19607843, 4.0662154e-09, -1.8157772e-09, -6.265172, 4.665272, 0.0949415)
+script = ExtResource("4_wc5p8")
 
 [node name="Camera3D2" type="Camera3D" parent="Test Block For Cameras" unique_id=689573214]
 transform = Transform3D(0.15151514, 0, 0, 0, 0.36997423, 0.37433586, 0, -0.13945848, 0.13783355, -1.4864151, 10.995713, 2.4312727)
