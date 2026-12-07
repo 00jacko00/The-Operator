@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://cc57hg4ukctdb"]
+
+[ext_resource type="PackedScene" uid="uid://bbsspvlnt7jg3" path="res://ASSETS/piano_classic.glb" id="1_52xn5"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7cctl"]
+size = Vector3(1.6915039, 1.637793, 1.3)
+
+[node name="Piano" type="RigidBody3D" unique_id=400692805]
+
+[node name="Sketchfab_Scene" parent="." unique_id=304935427 instance=ExtResource("1_52xn5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4242531, 0, 0.16473103)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=129115606]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.40333217, -0.1688965, 0.6)
+shape = SubResource("BoxShape3D_7cctl")
