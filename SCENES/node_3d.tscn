@@ -1,12 +1,13 @@
 [gd_scene format=3 uid="uid://nhstu0jevtf1"]
 
-[ext_resource type="PackedScene" uid="uid://dl1c7tqoq70l6" path="res://SCENES/escape vehicle.tscn" id="2_a0tk4"]
-[ext_resource type="PackedScene" uid="uid://cfrqkqof5wsje" path="res://test_block_for_cameras.tscn" id="3_r3fl7"]
-[ext_resource type="Script" uid="uid://bbvxrkg7o8d1w" path="res://camera_3d_4.gd" id="4_i5arm"]
-[ext_resource type="Script" uid="uid://dqwlaub6at07b" path="res://CameraChanges.gd" id="4_jka67"]
-[ext_resource type="Script" uid="uid://bnlefhhh8yjtv" path="res://camera_3d.gd" id="4_wc5p8"]
-[ext_resource type="PackedScene" uid="uid://ipj1xe8824f2" path="res://SCENES/runner.tscn" id="5_jka67"]
-[ext_resource type="Script" uid="uid://uh1k21vcwker" path="res://trap_ui.gd" id="7_wc5p8"]
+[ext_resource type="PackedScene" uid="uid://dl1c7tqoq70l6" path="res://SCENES/escape vehicle.tscn" id="1_opqq1"]
+[ext_resource type="PackedScene" uid="uid://cfrqkqof5wsje" path="res://test_block_for_cameras.tscn" id="2_547lk"]
+[ext_resource type="Script" uid="uid://dqwlaub6at07b" path="res://SCRIPTS/CameraChanges.gd" id="3_3glel"]
+[ext_resource type="Script" uid="uid://bnlefhhh8yjtv" path="res://SCRIPTS/camera_3d.gd" id="4_7x8rk"]
+[ext_resource type="Script" uid="uid://bbvxrkg7o8d1w" path="res://SCRIPTS/camera_3d_4.gd" id="5_yx1ma"]
+[ext_resource type="PackedScene" uid="uid://bl8e0qvq23pu6" path="res://SCENES/tablet.tscn" id="6_547lk"]
+[ext_resource type="PackedScene" uid="uid://ipj1xe8824f2" path="res://SCENES/runner.tscn" id="6_ek8mv"]
+[ext_resource type="Script" uid="uid://uh1k21vcwker" path="res://SCRIPTS/trap_ui.gd" id="7_1mwfv"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_7cctl"]
 vertices = PackedVector3Array(-0.47973633, 0.25049996, -1.8581543, -0.47973633, 0.25049996, 14.141846, 52.770264, 0.25049996, 14.141846, 52.770264, 0.25049996, -1.8581543)
@@ -42,19 +43,19 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.910213, 2.8162417, 9.70715
 [node name="HideSpot4" type="Marker3D" parent="." unique_id=795681725 groups=["hiding_spots"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.686604, 2.8162417, 2.529543)
 
-[node name="Node3D" parent="." unique_id=361425249 instance=ExtResource("2_a0tk4")]
+[node name="Node3D" parent="." unique_id=361425249 instance=ExtResource("1_opqq1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47.93831, 0, 10.269197)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1924119145]
 environment = SubResource("Environment_7cctl")
 
-[node name="Test Block For Cameras" parent="." unique_id=180078692 instance=ExtResource("3_r3fl7")]
+[node name="Test Block For Cameras" parent="." unique_id=180078692 instance=ExtResource("2_547lk")]
 transform = Transform3D(6.6000004, 0, 0, 0, 1.9000001, 0, 0, 0, 5.1, 36, 2, 6.200262)
-script = ExtResource("4_jka67")
+script = ExtResource("3_3glel")
 
 [node name="Camera3D" type="Camera3D" parent="Test Block For Cameras" unique_id=1945656314]
 transform = Transform3D(-5.338935e-09, 0.26795024, 0.023512522, -4.1469295e-09, 0.34644455, 0.32801086, 0.19607843, 4.0662154e-09, -1.8157772e-09, -6.265172, 4.665272, 0.0949415)
-script = ExtResource("4_wc5p8")
+script = ExtResource("4_7x8rk")
 
 [node name="Camera3D2" type="Camera3D" parent="Test Block For Cameras" unique_id=689573214]
 transform = Transform3D(0.15151514, 0, 0, 0, 0.36997423, 0.37433586, 0, -0.13945848, 0.13783355, -1.4864151, 10.995713, 2.4312727)
@@ -66,13 +67,18 @@ transform = Transform3D(0.14641185, 0.040781226, -0.012901292, -0.016352965, 0.5
 
 [node name="Camera3D4" type="Camera3D" parent="Test Block For Cameras" unique_id=1778578248]
 keep_aspect = 0
-script = ExtResource("4_i5arm")
+script = ExtResource("5_yx1ma")
 
-[node name="Runner" parent="." unique_id=1825658479 instance=ExtResource("5_jka67")]
+[node name="IPadHolder" type="Node3D" parent="Test Block For Cameras" unique_id=1831618568]
+
+[node name="Ipad" parent="Test Block For Cameras/IPadHolder" unique_id=198607360 instance=ExtResource("6_547lk")]
+transform = Transform3D(7.007061e-16, 1.4773327e-08, 0.3669438, 0.36673012, -1.4773325e-08, 0, 1.6030286e-08, 0.3379743, -1.6039623e-08, 1.0498781, -0.46829736, -1.3213174)
+
+[node name="Runner" parent="." unique_id=1825658479 instance=ExtResource("6_ek8mv")]
 transform = Transform3D(-0.031539496, 0, 0.9995025, 0, 1, 0, -0.9995025, 0, -0.031539496, 2.001587, 0.7505001, 3.95747)
 
 [node name="TrapUI" type="CanvasLayer" parent="." unique_id=1091871553]
-script = ExtResource("7_wc5p8")
+script = ExtResource("7_1mwfv")
 
 [node name="TrapPanel" type="PanelContainer" parent="TrapUI" unique_id=1896220080]
 custom_minimum_size = Vector2(700, 0)

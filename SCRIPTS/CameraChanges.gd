@@ -2,7 +2,7 @@ extends Node3D
 
 @onready var TransitionCamera: Camera3D = $TransitionCamera
 @onready var selected_camera: Camera3D = $Camera3D
-
+@onready var IPadHolder: Node3D = $IPadHolder
 var TransitionTween: Tween
 var TransitionZoomTween: Tween
 
@@ -16,7 +16,7 @@ func _process(_delta: float) -> void:
 	if TransitionTween == null or not TransitionTween.is_running():
 		TransitionCamera.global_transform = selected_camera.global_transform
 		TransitionCamera.fov = selected_camera.fov
-
+	IPadHolder.global_transform = TransitionCamera.global_transform
 
 func _physics_process(_delta: float) -> void:
 	if Input.is_action_just_pressed("Next camera"):
