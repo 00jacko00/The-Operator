@@ -7,8 +7,6 @@ extends Camera3D
 
 
 func _process(delta):
-	print("Runner: ", target.global_position)
-	print("Camera: ", global_position)
 
 	global_position = global_position.lerp(
 		target.global_position + camera_offset,
