@@ -1,19 +1,19 @@
 [gd_scene format=3 uid="uid://nhstu0jevtf1"]
 
-[ext_resource type="Script" uid="uid://qp15cq7l0xl3" path="res://test_level.gd" id="1_noarx"]
 [ext_resource type="PackedScene" uid="uid://dl1c7tqoq70l6" path="res://SCENES/escape vehicle.tscn" id="2_a0tk4"]
 [ext_resource type="PackedScene" uid="uid://cfrqkqof5wsje" path="res://test_block_for_cameras.tscn" id="3_r3fl7"]
+[ext_resource type="Script" uid="uid://bbvxrkg7o8d1w" path="res://camera_3d_4.gd" id="4_i5arm"]
 [ext_resource type="Script" uid="uid://dqwlaub6at07b" path="res://CameraChanges.gd" id="4_jka67"]
+[ext_resource type="PackedScene" uid="uid://ipj1xe8824f2" path="res://SCENES/runner.tscn" id="5_jka67"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_7cctl"]
-vertices = PackedVector3Array(0, 0.25049996, 0, 0, 0.25049996, 14.25, 52.75, 0.25049996, 14.25, 52.75, 0.25049996, 0)
+vertices = PackedVector3Array(-0.47973633, 0.25049996, -1.8581543, -0.47973633, 0.25049996, 14.141846, 52.770264, 0.25049996, 14.141846, 52.770264, 0.25049996, -1.8581543)
 polygons = [PackedInt32Array(3, 2, 0), PackedInt32Array(0, 2, 1)]
 agent_radius = 0.4
 
 [sub_resource type="Environment" id="Environment_7cctl"]
 
 [node name="TestLevel" type="Node3D" unique_id=1337822409]
-script = ExtResource("1_noarx")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1875581859]
 transform = Transform3D(-0.8660254, -0.25226384, 0.43169785, 0, 0.8633956, 0.5045276, -0.50000006, 0.43693373, -0.7477225, 0, 0, 0)
@@ -23,10 +23,10 @@ shadow_enabled = true
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=787545159]
 navigation_mesh = SubResource("NavigationMesh_7cctl")
 
-[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=6317436]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.35498, -0.4995, 7.0786133)
+[node name="CSGBox3D" type="CSGBox3D" parent="NavigationRegion3D" unique_id=6317436]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.115112, -0.4995, 6.149536)
 use_collision = true
-size = Vector3(53.70996, 0.5, 15.157227)
+size = Vector3(54.189697, 0.5, 17.01538)
 
 [node name="HideSpot1" type="Marker3D" parent="." unique_id=126733775 groups=["hiding_spots"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.027832, 2.8162417, 3.2341347)
@@ -43,18 +43,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.686604, 2.8162417, 2.52954
 [node name="Node3D" parent="." unique_id=361425249 instance=ExtResource("2_a0tk4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47.93831, 0, 10.269197)
 
-[node name="RunnerSpawn" type="Marker3D" parent="." unique_id=1094617999]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 7.2261496)
-
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1924119145]
 environment = SubResource("Environment_7cctl")
 
 [node name="Test Block For Cameras" parent="." unique_id=180078692 instance=ExtResource("3_r3fl7")]
-transform = Transform3D(6.6000004, 0, 0, 0, 1.9000001, 0, 0, 0, 5.1, 36, 2, 7)
+transform = Transform3D(6.6000004, 0, 0, 0, 1.9000001, 0, 0, 0, 5.1, 36, 2, 6.200262)
 script = ExtResource("4_jka67")
 
 [node name="Camera3D" type="Camera3D" parent="Test Block For Cameras" unique_id=1945656314]
-transform = Transform3D(-0.0064042076, 0.09912444, -0.11441227, 0.0007112519, 0.39780697, 0.34461194, 0.19590303, 0.0052264524, -0.006437547, -5.454545, 5.7020416, 0.0949415)
+transform = Transform3D(-0.006404218, 0.099240005, -0.35216656, 0.0007112519, 0.3978084, 0.08790742, 0.19590302, 0.0017999344, -0.011831752, -5.454545, 5.7020416, 0.0949415)
 
 [node name="Camera3D2" type="Camera3D" parent="Test Block For Cameras" unique_id=689573214]
 transform = Transform3D(0.15151514, 0, 0, 0, 0.36997423, 0.37433586, 0, -0.13945848, 0.13783355, -1.4864151, 10.995713, 2.4312727)
@@ -63,3 +60,10 @@ transform = Transform3D(0.15151514, 0, 0, 0, 0.36997423, 0.37433586, 0, -0.13945
 transform = Transform3D(0.14641185, 0.040781226, -0.012901292, -0.016352965, 0.53054667, 0.07831425, 0.022345489, -0.033284552, 0.19193637, 0, 2.87109, 2.0079436)
 
 [node name="TransitionCamera" type="Camera3D" parent="Test Block For Cameras" unique_id=1885611575]
+
+[node name="Camera3D4" type="Camera3D" parent="Test Block For Cameras" unique_id=1778578248]
+keep_aspect = 0
+script = ExtResource("4_i5arm")
+
+[node name="Runner" parent="." unique_id=1825658479 instance=ExtResource("5_jka67")]
+transform = Transform3D(-0.031539496, 0, 0.9995025, 0, 1, 0, -0.9995025, 0, -0.031539496, 2.001587, 0.7505001, 3.95747)
