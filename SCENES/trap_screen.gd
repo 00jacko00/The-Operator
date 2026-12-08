@@ -59,7 +59,9 @@ func _ready() -> void:
 	category_page.show()
 	trap_page.hide()
 	details_page.hide()
-
+	for button in $MarginContainer/VBoxContainer/PageContainer/CategoryPage.get_children():
+		if button is Button:
+			print(button.name, " position: ", button.position, " size: ", button.size)
 	_connect_category_buttons()
 
 	$MarginContainer/VBoxContainer/PageContainer/TrapPage/BackButton.pressed.connect(show_categories)
@@ -74,7 +76,8 @@ func _connect_category_buttons() -> void:
 		"MechanicalButton": "MECHANICAL",
 		"BarriersButton": "BLOCKING & BARRIERS"
 	}
-
+	print("CategoryPage size: ", category_page.size)
+	print("CategoryPage child count: ", category_page.get_child_count())
 	for button_name in buttons:
 		var button = category_page.get_node(button_name)
 		button.pressed.connect(open_category.bind(buttons[button_name]))

@@ -1,5 +1,5 @@
 extends Node3D
-
+@onready var screen_area: Area3D = $IPadHolder/IPad/Screen/ScreenArea
 @onready var TransitionCamera: Camera3D = $TransitionCamera
 @onready var selected_camera: Camera3D = $Camera3D
 @onready var IPadHolder: Node3D = $IPadHolder
@@ -89,3 +89,25 @@ func toggle_ipad() -> void:
 		target_position,
 		0.45
 	).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+		var mouse_position = get_viewport().get_mouse_position()
+
+		var ray_origin = TransitionCamera.project_ray_origin(mouse_position)
+		var ray_direction = TransitionCamera.project_ray_normal(mouse_position)
+
+		var query = PhysicsRayQueryParameters3D.create(
+			ray_origin,
+			ray_origin + ray_direction * 100.0
+		)
+		query.collide_with_areas = true
+		query.collide_with_bodies = true
+
+		var result = get_world_3d().direct_space_state.intersect_ray(query)
+		print("Ray result: ", result)
+		if result:
+			print("Clicked object: ", result.collider.name)
+			print("Expected object: ", screen_area.name)
+
+		if result and result.collider == screen_area:
+			screen_area.handle_screen_click(result.position)
