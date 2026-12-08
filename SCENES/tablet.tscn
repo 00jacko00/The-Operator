@@ -1,6 +1,16 @@
 [gd_scene format=3 uid="uid://bl8e0qvq23pu6"]
 
 [ext_resource type="PackedScene" uid="uid://dmae2ha8ucyx5" path="res://ASSETS/tablet.glb" id="1_n7daw"]
+[ext_resource type="Script" uid="uid://2xxy5r70ykg6" path="res://SCENES/trap_screen.gd" id="2_6rbad"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_7cctl"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_bj8on"]
+viewport_path = NodePath("tablet/SubViewport")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1ogbp"]
+resource_local_to_scene = true
+albedo_texture = SubResource("ViewportTexture_bj8on")
 
 [node name="Node3D" type="Node3D" unique_id=198607360]
 transform = Transform3D(0.37151417, 0, 0, 0, 0.28107405, 0, 0, 0, 0.3876798, 0, 0, 0)
@@ -10,3 +20,110 @@ transform = Transform3D(0.75555104, 0, 0, 0, 1, 0, 0, 0, 0.7125821, 0.040707827,
 
 [node name="SubViewport" type="SubViewport" parent="tablet" unique_id=1493473796]
 size = Vector2i(1024, 1024)
+render_target_update_mode = 4
+
+[node name="TrapScreen" type="Control" parent="tablet/SubViewport" unique_id=40788007]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_6rbad")
+
+[node name="MarginContainer" type="MarginContainer" parent="tablet/SubViewport/TrapScreen" unique_id=2135910600]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="tablet/SubViewport/TrapScreen/MarginContainer" unique_id=1596864910]
+layout_mode = 2
+
+[node name="Header" type="Label" parent="tablet/SubViewport/TrapScreen/MarginContainer/VBoxContainer" unique_id=136225525]
+layout_mode = 2
+
+[node name="PageContainer" type="Control" parent="tablet/SubViewport/TrapScreen/MarginContainer/VBoxContainer" unique_id=1142936925]
+layout_mode = 2
+
+[node name="CategoryPage" type="VBoxContainer" parent="tablet/SubViewport/TrapScreen/MarginContainer/VBoxContainer/PageContainer" unique_id=2099877709]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="LiquidsButton" type="Button" parent="tablet/SubViewport/TrapScreen/MarginContainer/VBoxContainer/PageContainer/CategoryPage" unique_id=103467729]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "Liquids"
+
+[node name="ExplosivesButton" type="Button" parent="tablet/SubViewport/TrapScreen/MarginContainer/VBoxContainer/PageContainer/CategoryPage" unique_id=1379013279]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "Explosives"
+
+[node name="FallingObjectsButton" type="Button" parent="tablet/SubViewport/TrapScreen/MarginContainer/VBoxContainer/PageContainer/CategoryPage" unique_id=1406807893]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "Falling Objects"
+
+[node name="MechanicalButton" type="Button" parent="tablet/SubViewport/TrapScreen/MarginContainer/VBoxContainer/PageContainer/CategoryPage" unique_id=1610162770]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "Mechanical"
+
+[node name="BarriersButton" type="Button" parent="tablet/SubViewport/TrapScreen/MarginContainer/VBoxContainer/PageContainer/CategoryPage" unique_id=1689237650]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "Barriers"
+
+[node name="TrapPage" type="VBoxContainer" parent="tablet/SubViewport/TrapScreen/MarginContainer/VBoxContainer/PageContainer" unique_id=734674509]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="BackButton" type="Button" parent="tablet/SubViewport/TrapScreen/MarginContainer/VBoxContainer/PageContainer/TrapPage" unique_id=259675839]
+layout_mode = 2
+text = "BACK
+"
+
+[node name="TrapList" type="VBoxContainer" parent="tablet/SubViewport/TrapScreen/MarginContainer/VBoxContainer/PageContainer/TrapPage" unique_id=992724121]
+layout_mode = 2
+
+[node name="DetailsPage" type="VBoxContainer" parent="tablet/SubViewport/TrapScreen/MarginContainer/VBoxContainer/PageContainer" unique_id=696378139]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="BackButton" type="Button" parent="tablet/SubViewport/TrapScreen/MarginContainer/VBoxContainer/PageContainer/DetailsPage" unique_id=14600090]
+layout_mode = 2
+text = "BACK
+"
+
+[node name="TrapName" type="Label" parent="tablet/SubViewport/TrapScreen/MarginContainer/VBoxContainer/PageContainer/DetailsPage" unique_id=982817007]
+layout_mode = 2
+
+[node name="Description" type="Label" parent="tablet/SubViewport/TrapScreen/MarginContainer/VBoxContainer/PageContainer/DetailsPage" unique_id=551414116]
+layout_mode = 2
+
+[node name="Damage" type="Label" parent="tablet/SubViewport/TrapScreen/MarginContainer/VBoxContainer/PageContainer/DetailsPage" unique_id=1287845124]
+layout_mode = 2
+
+[node name="Cooldown" type="Label" parent="tablet/SubViewport/TrapScreen/MarginContainer/VBoxContainer/PageContainer/DetailsPage" unique_id=2103297511]
+layout_mode = 2
+
+[node name="Range" type="Label" parent="tablet/SubViewport/TrapScreen/MarginContainer/VBoxContainer/PageContainer/DetailsPage" unique_id=42175140]
+layout_mode = 2
+
+[node name="SelectButton" type="Button" parent="tablet/SubViewport/TrapScreen/MarginContainer/VBoxContainer/PageContainer/DetailsPage" unique_id=856740434]
+layout_mode = 2
+text = "SELECT TRAP
+"
+
+[node name="Screen" type="MeshInstance3D" parent="tablet" unique_id=98613511]
+transform = Transform3D(-4.256575e-08, 0, -1.5471491, 0, 0.9999999, 0, 0.9737908, 0, -6.762804e-08, 0.0029294938, 0.04326112, -0.03894034)
+mesh = SubResource("PlaneMesh_7cctl")
+surface_material_override/0 = SubResource("StandardMaterial3D_1ogbp")

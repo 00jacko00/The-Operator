@@ -7,7 +7,6 @@
 [ext_resource type="Script" uid="uid://bbvxrkg7o8d1w" path="res://SCRIPTS/camera_3d_4.gd" id="5_yx1ma"]
 [ext_resource type="PackedScene" uid="uid://bl8e0qvq23pu6" path="res://SCENES/tablet.tscn" id="6_547lk"]
 [ext_resource type="PackedScene" uid="uid://ipj1xe8824f2" path="res://SCENES/runner.tscn" id="6_ek8mv"]
-[ext_resource type="Script" uid="uid://uh1k21vcwker" path="res://SCRIPTS/trap_ui.gd" id="7_1mwfv"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_7cctl"]
 vertices = PackedVector3Array(-0.47973633, 0.25049996, -1.8581543, -0.47973633, 0.25049996, 14.141846, 52.770264, 0.25049996, 14.141846, 52.770264, 0.25049996, -1.8581543)
@@ -71,60 +70,8 @@ script = ExtResource("5_yx1ma")
 
 [node name="IPadHolder" type="Node3D" parent="Test Block For Cameras" unique_id=1831618568]
 
-[node name="Ipad" parent="Test Block For Cameras/IPadHolder" unique_id=198607360 instance=ExtResource("6_547lk")]
+[node name="IPad" parent="Test Block For Cameras/IPadHolder" unique_id=198607360 instance=ExtResource("6_547lk")]
 transform = Transform3D(7.007061e-16, 1.4773327e-08, 0.3669438, 0.36673012, -1.4773325e-08, 0, 1.6030286e-08, 0.3379743, -1.6039623e-08, 1.0498781, -0.46829736, -1.3213174)
 
 [node name="Runner" parent="." unique_id=1825658479 instance=ExtResource("6_ek8mv")]
 transform = Transform3D(-0.031539496, 0, 0.9995025, 0, 1, 0, -0.9995025, 0, -0.031539496, 2.001587, 0.7505001, 3.95747)
-
-[node name="TrapUI" type="CanvasLayer" parent="." unique_id=1091871553]
-script = ExtResource("7_1mwfv")
-
-[node name="TrapPanel" type="PanelContainer" parent="TrapUI" unique_id=1896220080]
-custom_minimum_size = Vector2(700, 0)
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = -224.0
-grow_horizontal = 2
-grow_vertical = 0
-
-[node name="HBoxContainer" type="HBoxContainer" parent="TrapUI/TrapPanel" unique_id=1180893414]
-layout_mode = 2
-theme_override_constants/separation = 20
-
-[node name="VBoxContainer" type="VBoxContainer" parent="TrapUI/TrapPanel/HBoxContainer" unique_id=673407630]
-custom_minimum_size = Vector2(200, 0)
-layout_mode = 2
-
-[node name="Title" type="Label" parent="TrapUI/TrapPanel/HBoxContainer/VBoxContainer" unique_id=1367187538]
-layout_mode = 2
-text = "TRAP CATEGORIES
-"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="LiquidsButton" type="Button" parent="TrapUI/TrapPanel/HBoxContainer/VBoxContainer" unique_id=774838162]
-layout_mode = 2
-text = "LIQUIDS"
-
-[node name="ExplosivesButton" type="Button" parent="TrapUI/TrapPanel/HBoxContainer/VBoxContainer" unique_id=119489533]
-layout_mode = 2
-text = "EXPLOSIVES"
-
-[node name="FallingObjectsButton" type="Button" parent="TrapUI/TrapPanel/HBoxContainer/VBoxContainer" unique_id=1135506543]
-layout_mode = 2
-text = "FALLING OBJECTS"
-
-[node name="MechanicalButton" type="Button" parent="TrapUI/TrapPanel/HBoxContainer/VBoxContainer" unique_id=1843115184]
-layout_mode = 2
-text = "MECHANICAL"
-
-[node name="BarriersButton" type="Button" parent="TrapUI/TrapPanel/HBoxContainer/VBoxContainer" unique_id=1197042526]
-layout_mode = 2
-text = "BARRIERS"
-
-[node name="TrapList" type="VBoxContainer" parent="TrapUI/TrapPanel/HBoxContainer" unique_id=1726007263]
-custom_minimum_size = Vector2(900, 0)
-layout_mode = 2
